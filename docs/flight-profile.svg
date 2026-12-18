@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="500" viewBox="0 0 1180 500" font-family="Inter,Segoe UI,Arial,sans-serif">
+<title>Solara Coast flight profile and sampled frame rate</title>
+<desc>Kestrel 07 on an assisted run. All 60 checkpoints in 09:32.2. The altitude series follows the coast into the alpine pass and back down. The lower plot shows the one-second frame counter sampled every five seconds.</desc>
+<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#ffce39" stop-opacity=".5"/><stop offset="1" stop-color="#ffce39" stop-opacity=".035"/>
+</linearGradient></defs>
+<rect width="1180" height="500" rx="18" fill="#102535"/>
+<text x="32" y="44" font-size="25" text-anchor="start" fill="#f2f8fb" font-weight="750">Solara Coast</text>
+<text x="1146" y="43" font-size="17" text-anchor="end" fill="#ffda67" font-weight="600">Kestrel 07    /    60 gates    /    09:32.2</text>
+<text x="72" y="84" font-size="17" text-anchor="start" fill="#f6f7ee" font-weight="650">Altitude in metres</text>
+<text x="72" y="314" font-size="17" text-anchor="start" fill="#f6f7ee" font-weight="650">Frames per second</text>
+<text x="1144" y="314" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">One-second readings sampled every five seconds</text>
+<path d="M72 263L1144 263" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="268" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">0</text>
+<path d="M72 211.3L1144 211.3" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="216.3" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">500</text>
+<path d="M72 159.7L1144 159.7" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="164.7" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">1000</text>
+<path d="M72 108L1144 108" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="113" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">1500</text>
+<path d="M72 437L1144 437" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="442" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">0</text>
+<path d="M72 387L1144 387" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="392" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">30</text>
+<path d="M72 337L1144 337" stroke="#2b4457" stroke-width="1"/>
+<text x="59" y="342" font-size="14" text-anchor="end" fill="#bbd1df" font-weight="500">60</text>
+<path d="M72 99L72 263" stroke="#304b60" stroke-width="1"/>
+<text x="142" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Azure Strait</text>
+<path d="M212.7 99L212.7 263" stroke="#304b60" stroke-width="1"/>
+<text x="283" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Cypress Vale</text>
+<path d="M353.2 99L353.2 263" stroke="#304b60" stroke-width="1"/>
+<text x="419" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">The Switchbacks</text>
+<path d="M484.5 99L484.5 263" stroke="#304b60" stroke-width="1"/>
+<text x="578" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Crown Pass</text>
+<path d="M671.9 99L671.9 263" stroke="#304b60" stroke-width="1"/>
+<text x="784" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Pine Gorge</text>
+<path d="M896.9 99L896.9 263" stroke="#304b60" stroke-width="1"/>
+<text x="977" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Sunset Keys</text>
+<path d="M1056.1 99L1056.1 263" stroke="#304b60" stroke-width="1"/>
+<text x="1100" y="283" font-size="13" text-anchor="middle" fill="#e6f4fb" font-weight="600">Cape Solara</text>
+<path d="M81.6 245.6 L90.9 245.3 L100.3 245.1 L109.7 245.8 L119 246.9 L128.4 248.1 L137.8 249.6 L147.1 251 L156.5 252 L165.9 252.7 L175.2 252.4 L184.6 251.1 L194 249.1 L203.3 246.7 L212.7 246.2 L222.1 247.3 L231.4 246.6 L240.8 244.5 L250.2 242.7 L259.5 241.4 L268.9 241 L278.3 241.7 L287.6 244.2 L297 246.7 L306.4 246.8 L315.7 245.9 L325.1 245.1 L334.5 243.9 L343.8 242.1 L353.2 239.4 L362.6 236.1 L372.1 232.1 L381.5 228.1 L390.9 223.9 L400.2 219.8 L409.6 215.5 L419 210.8 L428.3 206.1 L437.7 201.7 L447.1 197.1 L456.4 192.5 L465.8 188.8 L475.2 186.3 L484.5 182.9 L493.9 178.5 L503.3 174 L512.6 170 L522 167.2 L531.4 165.7 L540.7 164.1 L550.1 162.3 L559.5 158.1 L568.8 152.2 L578.2 145.5 L587.6 138.7 L596.9 132.5 L606.3 127.7 L615.7 128.3 L625 134.3 L634.4 141.8 L643.8 150.2 L653.2 158.4 L662.5 165.5 L671.9 172.8 L681.3 179.7 L690.6 186.2 L700 192 L709.5 196.5 L718.9 201.1 L728.3 205.8 L737.6 210.9 L747 216 L756.4 222 L765.7 228.5 L775.1 234.2 L784.5 239 L793.8 243.4 L803.2 247 L812.6 249.1 L822 250.6 L831.3 252.4 L840.7 253.4 L850.1 252.4 L859.4 250.9 L868.8 249.6 L878.2 249.1 L887.5 249.7 L896.9 251.1 L906.3 253.1 L915.6 254.5 L925 255.1 L934.4 255.3 L943.7 254.8 L953.1 253.5 L962.5 251.5 L971.8 249.7 L981.2 248.4 L990.6 249.2 L999.9 251 L1009.3 252.7 L1018.7 254.2 L1028 255.4 L1037.4 255.4 L1046.8 253.6 L1056.1 251.4 L1065.7 249.3 L1075.1 248.4 L1084.4 249.8 L1093.8 251.4 L1103.2 253.1 L1112.5 254.2 L1121.9 254.8 L1131.3 254.6 L1140.6 253.9 L1140.6 263 L81.6 263Z" fill="url(#wash)"/>
+<path d="M81.6 245.6 L90.9 245.3 L100.3 245.1 L109.7 245.8 L119 246.9 L128.4 248.1 L137.8 249.6 L147.1 251 L156.5 252 L165.9 252.7 L175.2 252.4 L184.6 251.1 L194 249.1 L203.3 246.7 L212.7 246.2 L222.1 247.3 L231.4 246.6 L240.8 244.5 L250.2 242.7 L259.5 241.4 L268.9 241 L278.3 241.7 L287.6 244.2 L297 246.7 L306.4 246.8 L315.7 245.9 L325.1 245.1 L334.5 243.9 L343.8 242.1 L353.2 239.4 L362.6 236.1 L372.1 232.1 L381.5 228.1 L390.9 223.9 L400.2 219.8 L409.6 215.5 L419 210.8 L428.3 206.1 L437.7 201.7 L447.1 197.1 L456.4 192.5 L465.8 188.8 L475.2 186.3 L484.5 182.9 L493.9 178.5 L503.3 174 L512.6 170 L522 167.2 L531.4 165.7 L540.7 164.1 L550.1 162.3 L559.5 158.1 L568.8 152.2 L578.2 145.5 L587.6 138.7 L596.9 132.5 L606.3 127.7 L615.7 128.3 L625 134.3 L634.4 141.8 L643.8 150.2 L653.2 158.4 L662.5 165.5 L671.9 172.8 L681.3 179.7 L690.6 186.2 L700 192 L709.5 196.5 L718.9 201.1 L728.3 205.8 L737.6 210.9 L747 216 L756.4 222 L765.7 228.5 L775.1 234.2 L784.5 239 L793.8 243.4 L803.2 247 L812.6 249.1 L822 250.6 L831.3 252.4 L840.7 253.4 L850.1 252.4 L859.4 250.9 L868.8 249.6 L878.2 249.1 L887.5 249.7 L896.9 251.1 L906.3 253.1 L915.6 254.5 L925 255.1 L934.4 255.3 L943.7 254.8 L953.1 253.5 L962.5 251.5 L971.8 249.7 L981.2 248.4 L990.6 249.2 L999.9 251 L1009.3 252.7 L1018.7 254.2 L1028 255.4 L1037.4 255.4 L1046.8 253.6 L1056.1 251.4 L1065.7 249.3 L1075.1 248.4 L1084.4 249.8 L1093.8 251.4 L1103.2 253.1 L1112.5 254.2 L1121.9 254.8 L1131.3 254.6 L1140.6 253.9" stroke-linejoin="round" fill="none" stroke="#ffce39" stroke-width="3"/>
+<path d="M81.6 337 L90.9 337 L100.3 337 L109.7 337 L119 337 L128.4 337 L137.8 337 L147.1 337 L156.5 337 L165.9 337 L175.2 337 L184.6 337 L194 337 L203.3 337 L212.7 337 L222.1 337 L231.4 337 L240.8 337 L250.2 337 L259.5 337 L268.9 337 L278.3 337 L287.6 337 L297 337 L306.4 337 L315.7 337 L325.1 337 L334.5 337 L343.8 337 L353.2 337 L362.6 337 L372.1 337 L381.5 337 L390.9 337 L400.2 337 L409.6 337 L419 337 L428.3 337 L437.7 337 L447.1 337 L456.4 337 L465.8 337 L475.2 337 L484.5 337 L493.9 337 L503.3 337 L512.6 337 L522 337 L531.4 337 L540.7 337 L550.1 337 L559.5 337 L568.8 337 L578.2 337 L587.6 337 L596.9 337 L606.3 337 L615.7 337 L625 337 L634.4 337 L643.8 337 L653.2 337 L662.5 337 L671.9 337 L681.3 337 L690.6 337 L700 337 L709.5 337 L718.9 337 L728.3 337 L737.6 337 L747 337 L756.4 337 L765.7 337 L775.1 337 L784.5 337 L793.8 337 L803.2 337 L812.6 337 L822 337 L831.3 337 L840.7 337 L850.1 337 L859.4 337 L868.8 337 L878.2 337 L887.5 337 L896.9 337 L906.3 337 L915.6 337 L925 337 L934.4 337 L943.7 337 L953.1 337 L962.5 337 L971.8 337 L981.2 337 L990.6 337 L999.9 337 L1009.3 337 L1018.7 337 L1028 337 L1037.4 337 L1046.8 337 L1056.1 337 L1065.7 337 L1075.1 337 L1084.4 337 L1093.8 337 L1103.2 337 L1112.5 337 L1121.9 337 L1131.3 337 L1140.6 337" stroke-linejoin="round" stroke="#58e8c1" fill="none" stroke-width="3"/>
+<path d="M72 438L72 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="72" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">00:00</text>
+<path d="M296.8 438L296.8 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="296.8" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">02:00</text>
+<path d="M521.6 438L521.6 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="521.6" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">04:00</text>
+<path d="M746.4 438L746.4 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="746.4" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">06:00</text>
+<path d="M971.3 438L971.3 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="971.3" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">08:00</text>
+<path d="M1144 438L1144 446" stroke="#6f92ac" stroke-width="1"/>
+<text x="1144" y="470" font-size="15" text-anchor="middle" fill="#bbd1df" font-weight="500">09:32</text>
+</svg>

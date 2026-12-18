@@ -1,0 +1,925 @@
+/* Continuous right-edge shade keeps the live aircraft visible behind settings. */
+#overlay {
+  --panel-w: clamp(369px, 28vw, 508px);
+  --inset: clamp(32px, 4.22vw, 99px);
+  --gutter: clamp(22px, 4vh, 61px);
+  --rhythm: clamp(12px, 1.79vh, 23px);
+  --row: clamp(46px, 6.42vh, 72px);
+  --small: clamp(11px, 0.82vw, 15px);
+  --body: clamp(14px, 1.04vw, 18px);
+  --nav: clamp(18px, 1.31vw, 24px);
+  --edge: calc(var(--panel-w) + var(--inset));
+  z-index: 12;
+  background: linear-gradient(to left, #0613201a, transparent);
+  animation: appear 0.24s var(--ease);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+#backdrop {
+  background:
+    linear-gradient(
+      270deg,
+      #06111dfa 0%,
+      #091727ed calc(var(--edge) * 0.736),
+      #091723cd var(--edge),
+      #0715235c calc(var(--edge) + 11vw),
+      #07152310 88%
+    ),
+    linear-gradient(0deg, #020b1a61, transparent 51%);
+}
+#context {
+  pointer-events: none;
+  position: absolute;
+  inset: var(--top) var(--margin) var(--bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-shadow: var(--shade);
+}
+#pause-meta .overline {
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+#context-label {
+  font: italic 800 clamp(30px, 3.8vw, 64px)/1 var(--race);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+#panel {
+  position: absolute;
+  right: var(--inset);
+  top: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-w);
+  max-height: 1020px;
+  margin-block: auto;
+  min-height: 0;
+  font-size: var(--body);
+  font-variant-numeric: tabular-nums;
+  animation: slide-in 0.371s var(--ease);
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(21px);
+    opacity: 0;
+  }
+}
+.panel-top,
+#tabs,
+.row,
+#foot,
+.picker-title,
+.stats,
+.choices,
+.palette,
+.picker,
+.keys,
+.range,
+.fleet button {
+  display: flex;
+  align-items: center;
+}
+.panel-top,
+#foot,
+.row,
+.stats {
+  justify-content: space-between;
+}
+.panel-top {
+  margin-bottom: var(--rhythm);
+  gap: 10px;
+}
+#menu-title {
+  font: italic 800 clamp(50px, min(4.26vw, 7.89vh), 83px)/1 var(--race);
+  letter-spacing: -0.021em;
+  text-transform: uppercase;
+  color: #fff;
+}
+#panel .round {
+  color: var(--fog);
+  flex-shrink: 0;
+}
+.panel-top .round {
+  margin-right: -6px;
+}
+#panel .round:hover {
+  color: var(--gold);
+}
+.panel-top .round:hover {
+  transform: rotate(8deg);
+}
+.panel-top .round svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2;
+}
+#panel .panel-top .round:focus-visible {
+  outline: none;
+  color: var(--gold);
+}
+#panel .panel-top .round:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--gold);
+  transform: skewX(-11deg);
+}
+#tabs {
+  flex-shrink: 0;
+  gap: clamp(23px, 2.4vw, 47px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+}
+#tabs button,
+.choices button {
+  position: relative;
+  color: var(--mist);
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.037em;
+  font: italic 600 var(--nav)/1 var(--race);
+  padding: 0 2px 0 1px;
+  height: clamp(40px, 5.4vh, 58px);
+  gap: 8px;
+}
+#tabs button::after,
+.choices button::after,
+.link-row::after,
+.fleet button::after,
+.route-row::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  bottom: -1px;
+  right: 1px;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0) skew(-16deg);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+#tabs button:hover,
+.choices button:hover {
+  color: #fff;
+}
+#tabs button[aria-pressed='true'],
+.choices button[aria-pressed='true'] {
+  color: var(--gold);
+  font-weight: 800;
+}
+#tabs button:hover::after,
+.choices button:hover::after,
+#tabs button[aria-pressed='true']::after,
+.choices button[aria-pressed='true']::after,
+.link-row:hover::after,
+.fleet button:hover::after,
+.route-row:hover::after {
+  transform: scaleX(1) skew(-16deg);
+}
+#tabs svg {
+  width: 17px;
+  height: 17px;
+}
+#options {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0 -17px 0 -7px;
+  padding: 2px 17px 8px 7px;
+  scrollbar-width: thin;
+  scrollbar-color: #d6eaff4a transparent;
+}
+#options::-webkit-scrollbar {
+  width: 3px;
+}
+#options::-webkit-scrollbar-thumb {
+  background: #d6eaff47;
+}
+#overlay[data-type='display'] .row {
+  min-height: clamp(39px, 5.62vh, 61px);
+  padding-block: 4px;
+}
+#options[data-scroll='more'] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 23px), transparent);
+}
+#options .eyebrow {
+  margin: var(--rhythm) 0 8px;
+  color: var(--mist);
+}
+#options > .eyebrow:first-child,
+#options > div > .eyebrow:first-child {
+  margin-top: 5px;
+}
+.row,
+.link-row,
+.route-row,
+.fleet button {
+  width: 100%;
+  position: relative;
+  min-height: var(--row);
+  gap: 12px;
+  text-align: left;
+  padding-block: 6px;
+  border-bottom: 1px solid #d5eeff22;
+}
+.row,
+.link-row,
+.route-row,
+.fleet button,
+.row strong {
+  font-weight: 610;
+  letter-spacing: -0.015em;
+}
+.link-row,
+.route-row,
+.fleet button {
+  justify-content: flex-start;
+}
+.link-row > span,
+.fleet small {
+  flex: 1;
+}
+.link-row > svg:first-child,
+.route-row span {
+  color: var(--gold);
+}
+.link-row > svg:last-child,
+.route-row svg {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  transition: transform 0.25s var(--ease);
+}
+.link-row:hover,
+.route-row:hover,
+.fleet button:hover,
+.fleet button[aria-pressed='true'] {
+  color: var(--gold);
+}
+.link-row:hover > svg:last-child,
+.route-row:hover svg {
+  transform: translateX(3px);
+}
+.link-row::after,
+.fleet button::after,
+.route-row::after {
+  height: 1px;
+}
+.aircraft-row {
+  min-height: clamp(61px, 8.52vh, 88px);
+  gap: 17px;
+  font: italic 800 clamp(25px, 1.96vw, 36px)/1 var(--race);
+  text-transform: uppercase;
+  letter-spacing: 0.008em;
+}
+.aircraft-row > svg:first-child {
+  width: 45px;
+  height: 42px;
+  transform: rotate(28deg);
+  margin-right: 4px;
+  color: #fff;
+}
+.aircraft-row > svg:last-child {
+  color: var(--gold);
+}
+#options small,
+.note {
+  display: block;
+  color: #b9c9d6;
+  font:
+    490 var(--small)/1.44 Inter,
+    sans-serif;
+  text-transform: none;
+  margin: 3px 0 0;
+  letter-spacing: 0;
+}
+#options .note {
+  font-size: calc(var(--small) + 1px);
+  line-height: 1.55;
+  margin: var(--rhythm) 0;
+}
+.palette {
+  gap: clamp(5px, 0.53vw, 12px);
+  margin: 10px 6px 0 5px;
+}
+.palette button,
+.custom {
+  display: block;
+  position: relative;
+  flex: 1;
+  height: clamp(24px, 3.2vh, 33px);
+  transform: skewX(-11deg);
+  cursor: pointer;
+  background: var(--paint);
+  touch-action: manipulation;
+}
+.palette button:active:not(:disabled) {
+  transform: scale(0.94) skewX(-11deg);
+}
+.palette button[aria-pressed='true']::after,
+.palette button:hover::after,
+.custom:hover::after,
+.custom:focus-within::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  box-shadow: inset 0 0 0 2px white;
+  pointer-events: none;
+}
+.palette button:hover::after,
+.custom:hover::after {
+  box-shadow: inset 0 0 0 1px white;
+}
+.palette button:hover,
+.custom:hover {
+  transform: translateY(-2px) skewX(-11deg);
+}
+.custom {
+  background: linear-gradient(145deg, #ffa444, #e05794 29%, #8759d4 52%, #39a1be 76%, #8cdd64);
+  isolation: isolate;
+}
+.custom::before {
+  content: '+';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 3px;
+  background: #0d1f2c;
+  font:
+    550 16px/0.92 Inter,
+    sans-serif;
+}
+.custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.choices {
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.choices button {
+  height: clamp(34px, 4.16vh, 46px);
+  padding-bottom: 6px;
+  min-width: 36px;
+  font-size: calc(var(--nav) - 1px);
+}
+.group {
+  margin-top: 4px;
+}
+.switch {
+  gap: 11px;
+  width: 77px;
+  min-height: 32px;
+  justify-content: flex-end;
+  color: var(--mist);
+}
+.switch b {
+  font:
+    750 11px/1 Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.switch span {
+  display: block;
+  width: 34px;
+  height: 2px;
+  position: relative;
+  background: #b9d1e668;
+  transform: skewX(-12deg);
+}
+.switch span::after {
+  position: absolute;
+  content: '';
+  width: 10px;
+  height: 16px;
+  left: 0;
+  top: -7px;
+  background: currentColor;
+  transition: transform 0.24s var(--ease);
+}
+.switch[aria-checked='true'] {
+  color: var(--gold);
+}
+.switch[aria-checked='true'] span {
+  background: #ffcf4682;
+}
+.switch[aria-checked='true'] span::after {
+  transform: translateX(24px);
+}
+.switch:hover {
+  color: white;
+}
+.picker {
+  position: relative;
+}
+.picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  text-align: right;
+  text-align-last: right;
+  padding: 8px 22px 8px 1px;
+  font:
+    680 calc(var(--body) - 1px)/1.12 Inter,
+    sans-serif;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.picker select:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.picker option {
+  background: #0b1c2b;
+  color: #fff;
+}
+.picker svg {
+  position: absolute;
+  right: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  pointer-events: none;
+}
+.range {
+  gap: 13px;
+  font-size: 12px;
+  min-width: 45%;
+  justify-content: flex-end;
+}
+.range input {
+  accent-color: var(--gold);
+  margin: 0;
+  min-width: 0;
+  max-width: 145px;
+  width: 9vw;
+  cursor: ew-resize;
+}
+.range span {
+  color: var(--gold);
+  min-width: 39px;
+  text-align: right;
+}
+.keys {
+  gap: 12px;
+}
+.keys kbd {
+  padding: 4px 3px;
+  border-bottom: 2px solid #fcda658f;
+  color: var(--fog);
+}
+#foot {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: var(--rhythm) 0 1px;
+}
+#foot .glass {
+  margin-right: auto;
+  min-width: 0;
+}
+#foot .primary {
+  min-width: 46%;
+}
+#foot > :only-child {
+  width: 100%;
+}
+
+#overlay:is([data-type='hangar'], [data-type='photo']) #backdrop {
+  cursor: grab;
+}
+#overlay:is([data-type='hangar'], [data-type='photo']) #backdrop:active {
+  cursor: grabbing;
+}
+#orbit-tip {
+  position: absolute;
+  bottom: var(--bottom);
+  left: calc((100vw - var(--edge)) * 0.482);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.021em;
+  text-shadow: var(--shade);
+  pointer-events: none;
+  white-space: nowrap;
+}
+#orbit-tip svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+}
+.picker-title {
+  margin: 8px 0;
+}
+.picker-title h2,
+.route-title,
+.finish h2 {
+  flex: 1;
+  font: italic 800 clamp(32px, 2.38vw, 46px)/1 var(--race);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+.picker-title button {
+  margin-right: -9px;
+}
+#options .plane-picker > .eyebrow:first-child {
+  color: var(--gold);
+}
+.stats {
+  padding: var(--rhythm) 0;
+  border-block: 1px solid var(--line);
+  margin-block: var(--rhythm);
+}
+#options .stats .eyebrow {
+  margin: 0 0 4px;
+  letter-spacing: 0.116em;
+  font-size: 10px;
+}
+.stats b {
+  font: italic 600 clamp(21px, 1.66vw, 28px)/1 var(--race);
+  text-transform: uppercase;
+}
+.fleet button {
+  min-height: clamp(39px, 5.6vh, 60px);
+  padding: 4px 0;
+}
+.fleet .plane-chip {
+  display: block;
+  width: 40px;
+  padding-left: 4px;
+}
+.plane-chip svg {
+  transform: rotate(27deg);
+  width: 29px;
+  height: 29px;
+}
+.fleet button > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+}
+.fleet small {
+  text-align: right;
+}
+.route-title {
+  margin-top: 5px;
+}
+.route-row {
+  min-height: clamp(32px, 4.74vh, 55px);
+  padding: 4px 0;
+}
+.route-row span {
+  width: 31px;
+  font: italic 600 18px/1 var(--race);
+}
+#chart {
+  position: absolute;
+  top: 50%;
+  left: calc((100vw - var(--edge)) * 0.49);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: calc(100vw - var(--edge) - 80px);
+  height: min(89vh, 960px);
+}
+#chart-map {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 11px 28px #02152471);
+}
+#overlay[data-type='route'] #backdrop {
+  background: linear-gradient(to left, #061320fa, #081728e0 var(--edge), #07172c9e);
+}
+#overlay:is([data-type='confirm'], [data-type='finish'], [data-type='intermission']) #panel {
+  height: fit-content;
+  max-height: calc(100% - var(--gutter) * 2);
+}
+#overlay:is([data-type='confirm'], [data-type='finish'], [data-type='intermission']) #menu-title {
+  font-size: clamp(43px, 3.54vw, 76px);
+}
+#overlay[data-type='finish'] .panel-top button {
+  display: none;
+}
+.finish .medal {
+  color: var(--gold);
+  margin-block: 13px;
+}
+.finish .medal svg {
+  width: 37px;
+  height: 37px;
+}
+.finish strong {
+  font: italic 800 clamp(49px, 5vw, 93px)/1 var(--race);
+  color: var(--gold);
+}
+#overlay[data-type='photo'] #panel {
+  height: fit-content;
+  bottom: auto;
+}
+#overlay[data-type='photo'] #menu-title {
+  font-size: 38px;
+}
+#overlay[data-type='photo'] #backdrop {
+  background: radial-gradient(ellipse 52% 55% at 96% 0%, #061320d9, transparent);
+}
+#overlay[data-type='photo'] #options {
+  flex: none;
+}
+#overlay[data-type='photo'] #foot {
+  justify-content: space-between;
+}
+#overlay[data-type='photo'] #foot .glass {
+  margin: 0;
+}
+#overlay[data-type='photo'] #orbit-tip {
+  left: 50%;
+}
+@media (min-height: 930px) {
+  #options .row {
+    padding-block: 11px;
+  }
+  #panel {
+    --row: clamp(57px, 6.14vh, 68px);
+  }
+}
+@media (max-height: 790px) {
+  #overlay {
+    --gutter: 22px;
+    --rhythm: 12px;
+    --row: 45px;
+  }
+  #menu-title {
+    font-size: 46px;
+  }
+  #tabs button {
+    height: 38px;
+  }
+  .aircraft-row {
+    min-height: 57px;
+  }
+  #options > .eyebrow {
+    margin-bottom: 5px;
+  }
+  .row,
+  .link-row {
+    padding-block: 5px;
+  }
+  #options .note {
+    margin: 10px 0;
+    line-height: 1.41;
+  }
+  .picker-title {
+    margin: 5px 0;
+  }
+  #foot {
+    padding-top: 12px;
+  }
+  .fleet button {
+    min-height: 37px;
+  }
+}
+@media (max-width: 1050px) {
+  #overlay {
+    --panel-w: 350px;
+    --inset: 30px;
+  }
+  #tabs {
+    gap: 26px;
+  }
+  .picker-title h2 {
+    font-size: 30px;
+  }
+}
+@media (min-height: 536px) and (max-width: 860px), (min-height: 536px) and (max-aspect-ratio: 1/1) {
+  #overlay {
+    --panel-w: min(calc(100vw - 42px), 453px);
+    --inset: max(21px, 4vw);
+    --gutter: max(19px, env(safe-area-inset-bottom));
+    --rhythm: 12px;
+    --row: 48px;
+  }
+  #overlay #panel {
+    margin-inline: auto;
+    left: 0;
+    right: 0;
+    max-height: min(810px, calc(100% - 2 * var(--gutter)));
+  }
+  #context {
+    display: none;
+  }
+  #backdrop,
+  #overlay[data-type='route'] #backdrop {
+    background: linear-gradient(275deg, #081727f5, #061728dc 77%, #071624bb);
+  }
+  #chart {
+    display: none;
+  }
+  #tabs {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #overlay[data-type='hangar'] #backdrop {
+    background: linear-gradient(0deg, #071524fa 0%, #071524e6 50%, transparent 73%);
+  }
+  #overlay[data-type='hangar'] #panel {
+    top: 34%;
+    max-height: none;
+  }
+  #overlay[data-type='hangar'] .panel-top {
+    margin-bottom: 3px;
+  }
+  #overlay[data-type='hangar'] #menu-title {
+    font-size: 32px;
+  }
+  #overlay[data-type='hangar'] #orbit-tip {
+    left: 50%;
+    top: var(--top);
+    bottom: auto;
+  }
+  #options .plane-picker > .eyebrow:first-child {
+    margin: 3px 0 0;
+  }
+  .plane-picker .picker-title h2 {
+    font-size: 28px;
+  }
+  #options .plane-picker .note {
+    font-size: 11px;
+    margin: 6px 0;
+  }
+  .picker-title {
+    margin: 0;
+  }
+  .stats {
+    margin-block: 8px;
+    padding: 8px 0;
+  }
+  #options .stats .eyebrow {
+    font-size: 9px;
+  }
+  .stats b {
+    font-size: 20px;
+  }
+  .fleet button {
+    min-height: 38px;
+  }
+  #foot {
+    gap: 12px;
+  }
+  .palette {
+    gap: 7px;
+  }
+  .range input {
+    width: 23vw;
+  }
+  #overlay[data-type='photo'] #panel {
+    bottom: var(--bottom);
+    top: auto;
+  }
+  #overlay[data-type='photo'] #backdrop {
+    background: linear-gradient(0deg, #071524eb 0%, #0715249e 20%, transparent 46%);
+  }
+  #overlay[data-type='photo'] #orbit-tip {
+    bottom: auto;
+    top: var(--top);
+  }
+}
+@media (max-height: 535px) {
+  #overlay {
+    --panel-w: min(41vw, 358px);
+    --inset: 18px;
+    --gutter: 12px;
+    --body: 13px;
+    --nav: 16px;
+    --row: 38px;
+    --rhythm: 8px;
+  }
+  #overlay:not([data-type='hangar']):not([data-type='photo']) {
+    --panel-w: min(53vw, 369px);
+  }
+  #overlay #menu-title {
+    font-size: 30px;
+  }
+  #tabs {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  #tabs button {
+    font-size: 16px;
+    height: 32px;
+  }
+  #tabs svg {
+    display: none;
+  }
+  .aircraft-row {
+    font-size: 21px;
+    min-height: 47px;
+  }
+  .aircraft-row > svg:first-child {
+    width: 33px;
+    height: 34px;
+  }
+  #panel .panel-top {
+    height: 31px;
+    margin-bottom: 5px;
+  }
+  #panel .round {
+    height: 31px;
+    width: 33px;
+  }
+  #panel .panel-top .round svg {
+    height: 22px;
+    width: 22px;
+  }
+  #options .note {
+    font-size: 11px;
+    margin: 6px 0;
+  }
+  .choices {
+    gap: 18px;
+  }
+  .choices button {
+    font-size: 16px;
+  }
+  .palette button,
+  .custom {
+    height: 21px;
+  }
+  .picker-title h2 {
+    font-size: 24px;
+  }
+  #foot {
+    gap: 8px;
+    padding-top: 7px;
+  }
+  #foot .primary,
+  #foot .glass {
+    font-size: 16px;
+    min-height: 36px;
+  }
+  #foot .primary {
+    padding: 0 19px;
+  }
+  #options .stats .eyebrow {
+    font-size: 8px;
+  }
+  .stats b {
+    font-size: 17px;
+  }
+  .fleet button {
+    gap: 8px;
+  }
+  .fleet small {
+    font-size: 10px;
+  }
+  .fleet .plane-chip {
+    width: 29px;
+  }
+  #chart {
+    width: calc(100vw - var(--edge) - 42px);
+  }
+  #overlay[data-type='photo'] .panel-top {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  #tabs button {
+    font-size: 16px;
+    gap: 4px;
+  }
+  #tabs svg {
+    width: 13px;
+    height: 13px;
+  }
+  #menu-title {
+    font-size: 40px;
+  }
+  #overlay {
+    --body: 13px;
+    --row: 43px;
+  }
+  .choices {
+    gap: 24px;
+  }
+  #foot .primary {
+    padding: 0 16px;
+  }
+}

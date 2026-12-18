@@ -1,0 +1,44 @@
+{
+  "name": "flyby",
+  "description": "A point-to-point air rally over the Solara Coast in WebGL 2.",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "RafalOfficial",
+  "homepage": "https://flyby.rafalofficialyt.chatgpt.site/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RafalOfficial/Flyby-Game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RafalOfficial/Flyby-Game/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lan": "node tools/lan.mjs",
+    "portable": "npm run build && node tools/portable.mjs",
+    "package": "npm run portable && node tools/site.mjs",
+    "test": "node --test tests/*.test.js",
+    "verify": "node tools/check.mjs && node tools/operations.mjs && node tools/impacts.mjs",
+    "verify:site": "node tools/site.mjs --verify",
+    "test:flight": "node tools/endurance.mjs",
+    "test:renderer": "node tools/renderer.mjs",
+    "lint": "oxlint src tests tools vite.config.js",
+    "format": "prettier --write src/*.js src/*.css tests/*.js tools/*.mjs index.html vite.config.js",
+    "gallery": "node tools/gallery.mjs --docs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/barlow-condensed": "^5.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "oxlint": "1.98.0",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "vite": "8.4.4"
+  }
+}

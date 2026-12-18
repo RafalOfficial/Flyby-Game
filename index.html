@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#102937" />
+    <meta
+      name="description"
+      content="Fly the Solara Coast. Five aircraft, 60 gates and 20 miles of islands, viaducts and alpine passes in your browser."
+    />
+    <title>Flyby — Solara Coast</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Flyby — Solara Coast" />
+    <meta property="og:url" content="https://flyby.rafalofficialyt.chatgpt.site/" />
+    <meta
+      property="og:description"
+      content="Fly five aircraft through 60 gates along the Solara Coast. Race the clock or explore at sunset, right in your browser."
+    />
+    <meta property="og:image" content="https://flyby.rafalofficialyt.chatgpt.site/flyby.jpg" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="Vector F-12 banking through a golden gate over the Solara Coast" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="RafalOfficial" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body data-state="loading">
+    <canvas id="view" aria-label="Flight over the Solara Coast"></canvas>
+    <canvas id="cockpit" aria-hidden="true" hidden></canvas>
+    <div id="shade"></div>
+    <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="wordmark" viewBox="0 0 187 38">
+        <path fill="#ffcc3b" d="M1 4h51L26 35h-9l19-23H9Zm11 11h17l-6 7h-5Z" />
+        <g fill="currentColor" fill-rule="evenodd" transform="translate(57 5) skewX(-13)">
+          <path
+            d="M0 0h24v7H8v4h14v6H8v11H0Z M27 0h8v21h14v7H27Z M42 0h9l5.5 10.2L62 0h9L60.5 17v11h-8V17Z M73 0h18q9 0 9 7.4 0 4.3-3.5 6.1 4.5 1.5 4.5 6.5 0 8-10 8H73Zm8 6.5v4.4h8q2.8 0 2.8-2.2 0-2.2-2.8-2.2Zm0 10.4v4.6h8.5q3 0 3-2.3t-3-2.3Z M100 0h9.5l5.5 10.2L120.5 0h9L119 17v11h-8V17Z"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <section id="loader">
+      <svg class="brand"><use href="#wordmark" /></svg>
+      <div class="load-track"><div id="load-meter"></div></div>
+      <div id="loading-status" role="status">Preparing the coast</div>
+      <button class="primary" data-action="reload" hidden>Reload game</button>
+      <noscript>Enable JavaScript to fly.</noscript>
+    </section>
+    <main id="hud" hidden>
+      <header>
+        <div id="flight-title">
+          <svg class="brand" role="img" aria-label="Flyby"><use href="#wordmark" /></svg>
+          <button data-action="route" id="progress" title="Flight plan (G)" aria-label="Flight plan">
+            <div class="counter">
+              <strong id="next">01</strong>
+              <span id="goal-total">/ 60</span>
+            </div>
+            <span class="overline" id="goal">Checkpoint</span>
+            <i id="progress-line"><i></i></i>
+          </button>
+        </div>
+        <div id="heading">
+          <canvas id="tape"></canvas>
+          <div id="heading-value">000°</div>
+        </div>
+        <nav id="actions" aria-label="Quick controls">
+          <button class="round" data-action="sound" title="Mute (M)" aria-label="Mute">
+            <i data-icon="sound"></i>
+          </button>
+          <button class="round" data-action="camera" title="Change camera (C)" aria-label="Change camera">
+            <i data-icon="camera"></i>
+          </button>
+          <button class="round" data-action="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
+            <i data-icon="expand"></i>
+          </button>
+          <button
+            class="round"
+            data-action="pause"
+            id="menu-button"
+            title="Settings (Esc)"
+            aria-label="Settings"
+          >
+            <i data-icon="gear"></i>
+          </button>
+        </nav>
+      </header>
+      <div id="readout">
+        <span id="clock"></span>
+        <button data-action="auto" id="auto-indicator" hidden>Autopilot</button>
+      </div>
+      <div id="target" aria-hidden="true">
+        <span id="distance">330 m</span>
+        <i data-icon="down"></i>
+      </div>
+      <div id="pointer" hidden><i data-icon="direction"></i></div>
+      <svg
+        id="director"
+        viewBox="0 0 42 21"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        aria-hidden="true"
+        hidden
+      >
+        <circle cx="21" cy="12" r="5.8" />
+        <path d="M1 12h14M27 12h14M21 1v5" />
+      </svg>
+      <div id="pass-light"></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="toast" role="status" hidden></div>
+      <button id="fault" data-action="recover" title="Repair and return to checkpoint (R)" hidden>
+        <svg viewBox="0 0 62 34" aria-hidden="true">
+          <path id="wing-left" d="M27 10 1 20v5l26-5z" />
+          <path id="wing-right" d="M35 10 61 20v5l-26-5z" />
+          <path id="fuselage" d="M28 11q0-9 3-10 3 1 3 10v14l8 5v3l-11-2-11 2v-3l8-5z" />
+        </svg>
+        <span>
+          <b id="fault-name"></b>
+          <small id="fault-action"></small>
+        </span>
+      </button>
+      <div id="yoke" hidden><span></span></div>
+      <div id="instruments">
+        <div class="readings">
+          <div>
+            <div class="overline">Airspeed</div>
+            <div class="measurement">
+              <b id="airspeed">205</b>
+              <span id="speed-unit">km/h</span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <div class="overline">Altitude</div>
+            <div class="measurement">
+              <b id="altitude">168</b>
+              <span id="alt-unit">m</span>
+            </div>
+          </div>
+        </div>
+        <div id="throttle">
+          <span>THR</span>
+          <div class="ticks"><div id="fill"></div></div>
+          <b id="power">51%</b>
+        </div>
+      </div>
+      <button id="radar" data-action="route" title="Flight plan (G)" aria-label="Open route map">
+        <canvas id="map" width="360" height="360"></canvas>
+        <span id="location">Azure Strait</span>
+      </button>
+      <div id="launch">
+        <div class="departure">
+          <div class="route-meta overline">
+            <strong>Air rally</strong>
+            <span id="coast-length">32.2 km</span>
+            <span id="course-meta">60 gates</span>
+          </div>
+          <h1>Solara Coast</h1>
+          <div class="launch-actions">
+            <button class="primary" data-action="fly" id="fly">
+              <i data-icon="play"></i>
+              <b id="fly-label">Start flight</b>
+              <kbd aria-hidden="true">Space</kbd>
+            </button>
+            <button class="plain" data-action="route" title="Flight plan (G)">
+              <i data-icon="route"></i>
+              Flight plan
+            </button>
+          </div>
+        </div>
+        <button class="aircraft-link" data-action="hangar" title="Choose aircraft (B)">
+          <span id="chosen-mark" aria-hidden="true"></span>
+          <span class="aircraft-details">
+            <span class="overline" aria-hidden="true">Aircraft</span>
+            <b id="aircraft-name">Kestrel 07</b>
+          </span>
+          <i data-icon="right"></i>
+        </button>
+      </div>
+      <div id="hints" hidden></div>
+      <div id="touch" hidden>
+        <div id="stick" aria-label="Steer by dragging"><div></div></div>
+        <div id="touch-buttons">
+          <button class="round" data-key="KeyQ" aria-label="Yaw left"><i data-icon="turnL"></i></button>
+          <button class="round" data-key="KeyE" aria-label="Yaw right"><i data-icon="turnR"></i></button>
+          <button class="round" data-key="ShiftLeft" aria-label="Throttle up">+</button>
+          <button class="round" data-key="Space" aria-label="Throttle down">−</button>
+        </div>
+      </div>
+    </main>
+    <div id="fps" hidden></div>
+    <div id="replay" hidden>
+      <div id="crash-title" role="status">
+        <span id="rejoin-at"></span>
+        <b>Airframe lost</b>
+        <div><i id="rejoin-bar"></i></div>
+      </div>
+      <button data-action="recover">
+        <kbd>R</kbd>
+        Rejoin now
+        <i data-icon="reset"></i>
+      </button>
+    </div>
+    <div id="fade" aria-hidden="true"></div>
+    <div id="impact" role="status" hidden></div>
+    <section id="overlay" hidden>
+      <div id="backdrop"></div>
+      <div id="context" aria-hidden="true">
+        <svg class="brand"><use href="#wordmark" /></svg>
+        <div id="pause-meta">
+          <div class="overline" id="route-caption"></div>
+          <b id="context-label"></b>
+        </div>
+      </div>
+      <aside id="panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="panel-top">
+          <h1 id="menu-title">Settings</h1>
+          <button class="round" data-action="close" title="Close (Esc)" aria-label="Close">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <div id="tabs"></div>
+        <div id="options"></div>
+        <div id="foot"></div>
+      </aside>
+      <div id="orbit-tip" hidden>
+        <i data-icon="orbit"></i>
+        Drag to rotate
+      </div>
+      <div id="chart" hidden><canvas id="chart-map"></canvas></div>
+    </section>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

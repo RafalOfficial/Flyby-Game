@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": { "browser": true, "es2024": true },
+  "overrides": [
+    { "files": ["tools/*.mjs", "tests/*.js", "vite.config.js"], "env": { "node": true } }
+  ],
+  "rules": {
+    "no-undef": "error",
+    "no-unused-vars": "error",
+    "no-fallthrough": "error"
+  }
+}
